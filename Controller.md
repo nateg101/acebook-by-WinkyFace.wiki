@@ -15,25 +15,26 @@ In the config/routes.rb file, you can use the 'resources' method followed by the
 
 You will then have methods within your controller file (app > controller > posts_controller.rb) for each route you want to display e.g.
 
-`  def new`
-    `@post = Post.new`
-  `end`
+`class PostsController < ApplicationController
+  def new
+    @post = Post.new
+  end
 
-  `def create`
-    `@post = Post.create(post_params)`
-    `redirect_to posts_url`
-  `end`
+  def create
+    @post = Post.create(post_params)
+    redirect_to posts_url
+  end
 
-  `def index`
-    `@posts = Post.all`
-  `end`
+  def index
+    @posts = Post.all
+  end
 
-  `private`
+  private
 
-  `def post_params`
-    `params.require(:post).permit(:message)`
-  `end`
-`end`
+  def post_params
+    params.require(:post).permit(:message)
+  end
+end`
 
 _* Understand nested routing and how to restrict resources routes using except and only._
 
