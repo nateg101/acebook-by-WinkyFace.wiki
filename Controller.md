@@ -2,7 +2,7 @@
 
 ## Understand the relationship between resources and REST.
 
-In the config/routes.rb file, you can use the 'resources' method followed by the model name (i.e. resources :posts) will create all possible REST routes for this model.
+In the config/routes.rb file, you can use the 'resources' method followed by the model name (i.e. resources :posts) will create all possible REST routes for this model. Check your routes with the `rails routes` in command line.
 
 ```
 Prefix Verb   URI Pattern               Controller#Action
