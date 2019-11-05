@@ -1,5 +1,6 @@
 # Working with Rails controllers (Action Controller)
-_* Understand the relationship between resources and REST._
+
+## Understand the relationship between resources and REST.
 
 In the config/routes.rb file, you can use the 'resources' method followed by the model name (i.e. resources :posts) will create all possible REST routes for this model.
 
@@ -40,7 +41,7 @@ class PostsController < ApplicationController
 end
 ```
 
-_* Understand nested routing and how to restrict resources routes using except and only._
+## Understand nested routing and how to restrict resources routes using except and only.
 
 You can restrict which resource routes to create with except and only e.g.
 
