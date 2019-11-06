@@ -1,13 +1,18 @@
 We're still attempting to complete this task. We've found ourselves copy and pasting some walkthroughs from various sites, where each offers a slightly different approach in terms of implementation. This has made the task confusing and we're not fully understanding thus far what each of the dependencies is doing.
 
 In Gemfile...
-    ``` gem 'omniauth-github', github: 'intridea/omniauth-github'```
+``` 
+gem 'omniauth-github', github: 'intridea/omniauth-github'
+```
 
 In config/routes.rb...
-   ```devise_for :users, :controllers => { :omniauth_callbacks => "callbacks" }```
+ ```
+devise_for :users, :controllers => { :omniauth_callbacks => "callbacks" }
+```
 
 In apps/controllers/callbacks_controller.rb...
-   ```class CallbacksController < Devise::OmniauthCallbacksController
+ ```
+     class CallbacksController < Devise::OmniauthCallbacksController
         def github
           @user = User.from_omniauth(request.env["omniauth.auth"])
         sign_in_and_redirect @user
@@ -16,8 +21,10 @@ In apps/controllers/callbacks_controller.rb...
 ```
 
 Terminal command to ammend user table
-   ```rails g migration AddColumnsToUsers provider uid
-       bundle exec rake db:migrate```
+```
+rails g migration AddColumnsToUsers provider uid
+bundle exec rake db:migrate
+```
 
 Add omniauthable module and from_omniauth class method to the model
 ```
@@ -51,9 +58,6 @@ When we done, go to the config/initializers/devise.rb and add omiauth config
 config.omniauth :github, 'CLIENT_ID', 'APP_SECRET', :scope => 'user:email'
 Well done! Restart server and go to "/users/sign_in", you will see link for github sign in.
 ```
-
-
-
 Resources used
 
 [https://github.com/plataformatec/devise/wiki/OmniAuth:-Overview](https://github.com/plataformatec/devise/wiki/OmniAuth:-Overview)
