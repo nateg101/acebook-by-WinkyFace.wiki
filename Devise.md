@@ -90,4 +90,30 @@ end
 ```
 This allowed unauthenticated users to redirect back to '/users/sign_up' when they tried to access '/posts'.
 However, the goal was to have unauthenticated users redirect to the index at '/'.
-We created a 
+
+We created a custom Warden (session handler middleware) failure app to control the behaviour of failed authentication that directed to the index.
+_/lib/my_failure_app.rb_
+```
+class MyFailureApp < Devise::FailureApp
+  def route(_scope)
+    :index
+  end
+end
+```
+we then added the new failure app to the warden configuration in '_/config/initializers/devise.rb_'
+```
+config.warden do |manager|
+  manager.failure_app = MyFailureApp
+end
+```
+Finally, we wanted authenticated users to be redirected to their '/posts' page if they tried to access the index. 
+We added a condition to the index route in the Home Controller that redirects to /posts if there is a logged in user.
+```
+def index
+  if current_user
+    redirect_to :posts
+  else
+    render 'devise/registrations/new'
+  end
+end
+```
