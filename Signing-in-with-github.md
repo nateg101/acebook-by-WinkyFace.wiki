@@ -56,8 +56,9 @@ When we done, go to the config/initializers/devise.rb and add omiauth config
 
 ```
 config.omniauth :github, 'CLIENT_ID', 'APP_SECRET', :scope => 'user:email'
-Well done! Restart server and go to "/users/sign_in", you will see link for github sign in.
 ```
+Well done! Restart server and go to "/users/sign_in", you will see link for github sign in.
+
 Resources used
 
 [https://github.com/plataformatec/devise/wiki/OmniAuth:-Overview](https://github.com/plataformatec/devise/wiki/OmniAuth:-Overview)
