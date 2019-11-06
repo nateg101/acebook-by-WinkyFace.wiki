@@ -12,7 +12,7 @@
 ```
 More  info about rails form helpers [here](https://guides.rubyonrails.org/form_helpers.html)
 - `:remote => true` stops the refresh, even though the server handles the request. Removing this fixed the issue and the test passed
-- **link to factory bot** has issues where routes were redirecting during unit tests due to there being no authenticated user, fixed the issue with Rails Devise helper method `sign_in` and FactoryBot creation of user object to sign in
+- Had issues where routes were redirecting during unit tests due to there being no authenticated user, fixed the issue with Rails Devise helper method `sign_in` and [FactoryBot](https://github.com/nateg101/acebook-by-WinkleFace/wiki/Factory-Bot) creation of user object to sign in
 - Also had confusion about params syntax, other tests hold all post params in a post key, however delete ID comes from the URL so this is not required for the destroy route:
 ```
 describe "DELETE/:id" do
