@@ -14,3 +14,4 @@ https://acebook-winkleface.herokuapp.com/
 * [Set up Rubocop](https://github.com/nateg101/acebook-by-WinkleFace/wiki/Set-up-Rubocop)
 
 # Posts
+* [Post Enhancements](https://github.com/nateg101/acebook-by-WinkleFace/wiki/Post-Enhancements)
