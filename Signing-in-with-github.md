@@ -1,7 +1,7 @@
 We're still attempting to complete this task. We've found ourselves copy and pasting some walkthroughs from various sites, where each offers a slightly different approach in terms of implementation. This has made the task confusing and we're not fully understanding thus far what each of the dependencies is doing.
 
 In Gemfile
-```'omniauth-github', github: 'intridea/omniauth-github'
+```'omniauth-github', github: 'intridea/omniauth-github'```
 
 In config/routes.rb
 ```devise_for :users, :controllers => { :omniauth_callbacks => "callbacks" }```
