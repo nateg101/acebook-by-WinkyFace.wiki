@@ -5,16 +5,22 @@
 * Create Unit test for Post association
 - check that a post knows which user created it
 * Unit tested for Post Controller Destroy method
-- Had issues where page wouldn't refresh when delete button clicked, ended up being an incorrect implementation of the rails form builder `<%= form_for(post, :html => { :method => :delete, **:remote => true**}) do |f| %>
-    <%= f.submit "Delete Post" %>`
+- Had issues where page wouldn't refresh when delete button clicked, ended up being an incorrect implementation of the rails form builder:
+```
+<%= form_for(post, :html => { :method => :delete, **:remote => true**}) do |f| %>
+<%= f.submit "Delete Post" %>
+```
+More  info about rails form helpers [here](https://guides.rubyonrails.org/form_helpers.html)
 - `:remote => true` stops the refresh, even though the server handles the request. Removing this fixed the issue and the test passed
 - **link to factory bot** has issues where routes were redirecting during unit tests due to there being no authenticated user, fixed the issue with Rails Devise helper method `sign_in` and FactoryBot creation of user object to sign in
-- Also had confusion about params syntax, other tests hold all post params in a post key, however delete ID comes from the URL so this is not required for the destroy route
-```describe "DELETE/:id" do
-    it "deletes a post" do
-      post = Post.create(message: "Hello, world!", user_id: @user.id)
-      params = { id: post.id }
-      delete :destroy, params: params
-      expect(Post.all.length).to eq 0
-    end
-  end```
+- Also had confusion about params syntax, other tests hold all post params in a post key, however delete ID comes from the URL so this is not required for the destroy route:
+```
+describe "DELETE/:id" do
+  it "deletes a post" do
+    post = Post.create(message: "Hello, world!", user_id: @user.id)
+    params = { id: post.id }
+    delete :destroy, params: params
+    expect(Post.all.length).to eq 0
+  end
+end
+```
