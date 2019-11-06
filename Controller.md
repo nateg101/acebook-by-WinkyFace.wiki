@@ -41,6 +41,8 @@ class PostsController < ApplicationController
 end
 ```
 
+Have a look at our [Devise#Working with routes](https://github.com/nateg101/acebook-by-WinkleFace/wiki/Devise) section for more information when working with Devise.
+
 ## Understand nested routing and how to restrict resources routes using except and only.
 
 You can restrict which resource routes to create with except and only e.g.
