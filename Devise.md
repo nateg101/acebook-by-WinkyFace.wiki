@@ -88,3 +88,6 @@ module ApplicationHelper
   
 end
 ```
+This allowed unauthenticated users to redirect back to '/users/sign_up' when they tried to access '/posts'.
+However, the goal was to have unauthenticated users redirect to the index at '/'.
+We created a 
