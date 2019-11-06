@@ -1,4 +1,4 @@
-#Set Up
+# Set Up
 
 Documentation on Devise is extensive:
 
@@ -24,13 +24,13 @@ class ApplicationController < ActionController::Base
   protect_from_forgery with: :exception
   before_action :authenticate_user!
 
-`This method is to override the path after you sign in`
+#This method is to override the path after you sign in
   protected
   def after_sign_in_path_for(_resource)
     "/posts"
   end
 
-`This method is to override the path after you sign out`
+#This method is to override the path after you sign out
   def after_sign_out_path_for(_resource)
     "/users/sign_in"
   end
@@ -48,7 +48,7 @@ First we changed `after_sign_out_path` redirect to
   end
 ```
 
-Next, we wanted to render the 'sign_up' page to the root. However, we did not have access to root in any controller. So we first edited routes.rb:
+Next, we wanted to render the 'sign_up' page to the root. However, we did not have access to root in any controller. So we first edited `routes.rb`:
 
 ```
 root 'home#index'
@@ -59,7 +59,7 @@ Then we created a Home Controller to control the root #index:
 ```
 class HomeController < ApplicationController
 
-`this will override the before action in ApplicationController`
+#this will override the before action in ApplicationController
   skip_before_action :authenticate_user!, :only => [:index]
 
   def index
