@@ -1,5 +1,7 @@
 # Working with Rails controllers (Action Controller)
 
+### Command line: rails generate controller NAME
+
 ## Understand the relationship between resources and REST.
 
 In the config/routes.rb file, you can use the 'resources' method followed by the model name (i.e. resources :posts) will create all possible REST routes for this model. Check your routes with the `rails routes` in command line.
@@ -52,6 +54,21 @@ You can restrict which resource routes to create with except and only e.g.
 
 //creates all except index
 `resources :posts, except: [:index]` 
+
+## PARAMS
+
+```
+  def comment_params
+    new_params = params.require(:comment).permit(:message)
+    new_params.merge(user_id: current_user.id, post_id: params[:post_id])
+  end
+```
+
+The params in a controller looks like a Hash, but it's actually an instance of ActionController::Parameters, which provides several methods such as require and permit.
+
+The require method ensures that a specific parameter is present, and if it's not provided, the require method throws an error. It returns an instance of ActionController::Parameters for the key passed into require.
+
+The permit method returns a copy of the parameters object, returning only the permitted keys and values. When creating a new ActiveRecord model, only the permitted attributes are passed into the model.
 
 _* Describe the Rails routing process from browser request through to controller action._
 _* Understand how to respond to requests for different formats (e.g. HTML/ JSON) on the same route._
