@@ -8,14 +8,14 @@ https://trello.com/b/98NvGBGF/team-winkleface
 Production Site:
 https://acebook-winkleface.herokuapp.com/
 
-# Repo Setup
+## Repo Setup
 * [Enable Travis CI](https://github.com/nateg101/acebook-by-WinkleFace/wiki/Enable-Travis-CI)
 * [Set up Heroku](https://github.com/nateg101/acebook-by-WinkleFace/wiki/Setting-up-Heroku)
 * [Set up Rubocop](https://github.com/nateg101/acebook-by-WinkleFace/wiki/Set-up-Rubocop)
 
-# Posts
+## Posts
 * [Post Enhancements](https://github.com/nateg101/acebook-by-WinkleFace/wiki/Post-Enhancements)
 
-# Tests
+## Tests
 * [Mocking Time With Timecop](https://github.com/nateg101/acebook-by-WinkleFace/wiki/Mock-Tests-With-a-Time-Dependency)
 * [Using Factory Bot](https://github.com/nateg101/acebook-by-WinkleFace/wiki/Factory-Bot)
