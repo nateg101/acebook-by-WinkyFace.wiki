@@ -59,6 +59,36 @@ config.omniauth :github, 'CLIENT_ID', 'APP_SECRET', :scope => 'user:email'
 ```
 Well done! Restart server and go to "/users/sign_in", you will see link for github sign in.
 
+### Feature Testing GitHub Sign In
+
+* This was tricky - the method in the User model required a dummy response from github.
+* Passing the UID, and provider (i.e. github) through the OmniAuth hash was relatively simple. 
+* However, the email address needed to passed through a `OmniAuth::AuthHah::InfoHash` so this had to be set separately and passed in.
+
+* In practice this looks like = 
+
+```
+info = OmniAuth::AuthHash::InfoHash.new(email: "#{ENV['GMAIL_USERNAME']}")
+```
+
+* `info` was then passed to: 
+
+```
+    OmniAuth.config.mock_auth[:default] = OmniAuth::AuthHash.new({
+      :provider => 'github',
+      :uid => '57436774',
+      :info => info
+      })
+```
+* To enable the double of the Github request the following line was added to the `before each` block:
+
+```
+OmniAuth.config.test_mode = true
+```
+
+* And then - a lovely feature test can be written. 
+* NB - the above code handles intercepting the OAuth request and returning a mock response form the OAuth provider. Therefore, it is not necessary for a feature test to include clicking confirm 'OAuth request' or similar.
+
 Resources used
 
 [https://github.com/plataformatec/devise/wiki/OmniAuth:-Overview](https://github.com/plataformatec/devise/wiki/OmniAuth:-Overview)
