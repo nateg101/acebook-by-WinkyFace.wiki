@@ -2,7 +2,7 @@
 After some research we found the [acts_as_votable](https://github.com/ryanto/acts_as_votable) gem. 
 We installed the gem then followed the instructions [here](https://medium.com/rails-ember-beyond/how-to-build-a-social-network-using-rails-eb31da569233) to set it up (only the Likes section half way down the page). Some further construction came from the Gem github page.
  
-### Setup
+#### Setup
 Add the gem to the Gemfile
 ``` ruby
 gem 'acts_as_votable'
