@@ -32,7 +32,7 @@ post '/posts/:post_id/unlike', to: 'likes#downvote', as: 'unlike_post'
 post '/posts/:post_id/comment/:comment_id/like', to: 'likes#upvote', as: 'like_post_comment'
 post '/posts/:post_id/comment/:comment_id/unlike', to: 'likes#downvote', as: 'unlike_post_comment'
 ```
-And created the methods in the Likes controller:
+And created the methods in the Likes controller:  
 _note: we used upvote and downvote to avoid conflicts with the `like` constant_
 ``` ruby 
 class LikesController < ApplicationController
@@ -58,13 +58,14 @@ class LikesController < ApplicationController
 end
 ```
 
-finally we added the like form to the post and comment views:
+finally we added the like form to the post and comment views:  
 _posts/post.html.erb_
 ``` ruby
  <%= render partial: 'likes/form', locals: { likeable: post } %>
 
 <%= render partial: 'likes/form', locals: { likeable: comment } %>
 ```
+  
 _likes/form.hrml.erb_
 ``` ruby
 <% if current_user.liked? likeable %>
