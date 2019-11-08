@@ -77,7 +77,7 @@ We used the Posts Controller Spec that was preloaded in the project to create te
 params = { :post => {message: "Bye"}, id: post.id }
 patch :update, params: params
 ```
-*Note that it was challenging to find what the params should be. We were able to work it out by `puts`ing params in the Controller and looking to see what the http requests displayed*
+_Note that it was challenging to find what the params should be. We were able to work it out by `puts`ing params in the Controller and looking to see what the http requests displayed_
 
 And to delete a post:
 ```
