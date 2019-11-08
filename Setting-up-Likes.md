@@ -8,7 +8,7 @@ Add the gem to the Gemfile
 gem 'acts_as_votable'
 ```
 run `bundle install`then
-``` ruby
+```
 rails generate acts_as_votable:migration
 rails db:migrate
 ```
@@ -21,3 +21,13 @@ On creation of the like entry in the databse the `vote_flag` is set to TRUE. Whe
 
 ![Post liked](https://i.imgur.com/XgNxtXz.png)
 ![Post Unliked](https://i.imgur.com/j931T3i.png)
+
+#### Rails
+We added routes for liking both comments and posts
+``` ruby 
+_config/routes.rb_
+post '/posts/:post_id/like', to: 'likes#upvote', as: 'like_post'
+post '/posts/:post_id/unlike', to: 'likes#downvote', as: 'unlike_post'
+post '/posts/:post_id/comment/:comment_id/like', to: 'likes#upvote', as: 'like_post_comment'
+post '/posts/:post_id/comment/:comment_id/unlike', to: 'likes#downvote', as: 'unlike_post_comment'
+```
