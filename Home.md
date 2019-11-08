@@ -16,6 +16,9 @@ https://acebook-winkleface.herokuapp.com/
 ## Posts
 * [Post Enhancements](https://github.com/nateg101/acebook-by-WinkleFace/wiki/Post-Enhancements)
 
+## Likes
+* Setting up likes
+
 ## Tests
 * [Mocking Time With Timecop](https://github.com/nateg101/acebook-by-WinkleFace/wiki/Mock-Tests-With-a-Time-Dependency)
 * [Using Factory Bot](https://github.com/nateg101/acebook-by-WinkleFace/wiki/Factory-Bot)
