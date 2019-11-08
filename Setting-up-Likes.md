@@ -14,10 +14,10 @@ rails db:migrate
 ```
 #### Database
 This creates a `votes` database to hold likes for comments and posts. 
-[Imgur](https://i.imgur.com/FV4WtfK.png)
+![Imgur](https://i.imgur.com/FV4WtfK.png)
 The `votable_type` field allows us to store which objet the like is for - either post or comment.
 
 On creation of the like entry in the databse the `vote_flag` is set to TRUE. When unliked, this flag is set to FALSE rather than deleting the entire entry.
 
-[Post liked](https://i.imgur.com/XgNxtXz.png)
-[Post Unliked](https://i.imgur.com/j931T3i.png)
+![Post liked](https://i.imgur.com/XgNxtXz.png)
+![Post Unliked](https://i.imgur.com/j931T3i.png)
