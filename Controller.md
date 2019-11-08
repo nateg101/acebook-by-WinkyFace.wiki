@@ -70,6 +70,25 @@ The require method ensures that a specific parameter is present, and if it's not
 
 The permit method returns a copy of the parameters object, returning only the permitted keys and values. When creating a new ActiveRecord model, only the permitted attributes are passed into the model.
 
+# Controller Tests
+We used the Posts Controller Spec that was preloaded in the project to create tests to Delete and Update posts. The key here has been to set a `params` variable with the correct argument and to pass it to the `delete` or `patch` argument. For example, to edit a post:
+
+```
+params = { :post => {message: "Bye"}, id: post.id }
+patch :update, params: params
+```
+*Note that it was challenging to find what the params should be. We were able to work it out by `puts`ing params in the Controller and looking to see what the http requests displayed*
+
+And to delete a post:
+```
+params = { id: post.id }
+delete :destroy, params: params
+```
+
+With an added complexity of a 'child' controller i.e. comments, the params will need to include both the post id and comment id.
+
 _* Describe the Rails routing process from browser request through to controller action._
+
+
 _* Understand how to respond to requests for different formats (e.g. HTML/ JSON) on the same route._
 _* Describe controller filters and how these relate to controller inheritance._
