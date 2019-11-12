@@ -1,0 +1,1 @@
+[Setting up password reset via e-mail](https://medium.com/@kevinyckim33/getting-devise-to-send-reset-password-link-f9b3aba00427)
