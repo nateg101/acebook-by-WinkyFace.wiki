@@ -178,6 +178,6 @@ class AddPasswordDigestToUsers < ActiveRecord::Migration[5.1]
 end
 ```
 # More Info & Guides
-https://ericlondon.com/2018/03/18/rails-5-api-and-react-frontend-jwt-token-authentication.html
-https://nebulab.it/blog/authentication-with-rails-jwt-and-react/
-https://blog.eq8.eu/article/rails-api-authentication-with-spa-csrf-tokens.html
+* https://ericlondon.com/2018/03/18/rails-5-api-and-react-frontend-jwt-token-authentication.html
+* https://nebulab.it/blog/authentication-with-rails-jwt-and-react/
+* https://blog.eq8.eu/article/rails-api-authentication-with-spa-csrf-tokens.html
