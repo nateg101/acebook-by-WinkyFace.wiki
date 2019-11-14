@@ -22,5 +22,5 @@ https://acebook-winkleface.herokuapp.com/
 * [Mocking Time With Timecop](https://github.com/nateg101/acebook-by-WinkleFace/wiki/Mock-Tests-With-a-Time-Dependency)
 * [Using Factory Bot](https://github.com/nateg101/acebook-by-WinkleFace/wiki/Factory-Bot)
 ## Convert Rails to API
-* Remove Devise
+* [Remove Devise](https://github.com/nateg101/acebook-by-WinkleFace/wiki/Remove-Devise)
 * [Add JWT Token Authentication](https://github.com/nateg101/acebook-by-WinkleFace/wiki/Add-JWT-Token-Authentication)
