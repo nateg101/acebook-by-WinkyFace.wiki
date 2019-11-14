@@ -24,3 +24,4 @@ https://acebook-winkleface.herokuapp.com/
 ## Convert Rails to API
 * [Remove Devise](https://github.com/nateg101/acebook-by-WinkleFace/wiki/Remove-Devise)
 * [Add JWT Token Authentication](https://github.com/nateg101/acebook-by-WinkleFace/wiki/Add-JWT-Token-Authentication)
+* [Controller Stuff](https://github.com/nateg101/acebook-by-WinkleFace/wiki/New-Auths-and-Users-controllers,-ApplicationController-methods)
