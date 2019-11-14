@@ -1,6 +1,6 @@
 ## 1. generate AuthsController - `rails g controller auths` 
 ## 2. add `bcrypt`  and `jwt` gems to Gemfile  
-BCyrpt allows rails `has_encrypted_password` helper to be used for user authentication
+BCyrpt allows rails `has_encrypted_password` helper to be used for user authentication.  
 JWT (Javascript Web Token) is a gem that creates and decrypts tokens to be sent back and forth from the client for authentication
 ``` ruby
 gem 'bcrypt', '~> 3.1.7'
