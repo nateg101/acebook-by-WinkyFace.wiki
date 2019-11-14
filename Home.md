@@ -25,4 +25,4 @@ https://acebook-winkleface.herokuapp.com/
 * [Remove Devise](https://github.com/nateg101/acebook-by-WinkleFace/wiki/Remove-Devise)
 * [Add JWT Token Authentication](https://github.com/nateg101/acebook-by-WinkleFace/wiki/Add-JWT-Token-Authentication)
 * [Controller Stuff](https://github.com/nateg101/acebook-by-WinkleFace/wiki/New-Auths-and-Users-controllers,-ApplicationController-methods)
-* [Rendering JSON](Rendering JSON)
+* [Rendering JSON](https://github.com/nateg101/acebook-by-WinkleFace/wiki/Rendering-JSON)
