@@ -191,13 +191,13 @@ end
 ```
 6. add Rails helpers to User model for password and validations
 ``` ruby
-
 class User < ApplicationRecord
   has_secure_password
   validates :email, presence: true, uniqueness: true
   validates :password, presence: true, length { in: 6..20 }
 ```
 7. add JWT service for token creation
+```
 class JwtService
 
   def self.encode(payload, jwt=JWT)
