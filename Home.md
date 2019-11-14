@@ -23,4 +23,4 @@ https://acebook-winkleface.herokuapp.com/
 * [Using Factory Bot](https://github.com/nateg101/acebook-by-WinkleFace/wiki/Factory-Bot)
 ## Convert Rails to API
 * Remove Devise
-* Add JWT Token Authentication
+* [Add JWT Token Authentication](https://github.com/nateg101/acebook-by-WinkleFace/wiki/Add-JWT-Token-Authentication)
