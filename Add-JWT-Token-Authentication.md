@@ -132,10 +132,11 @@ end
 class User < ApplicationRecord
   has_secure_password
   validates :email, presence: true, uniqueness: true
+  validates :username, presence: true, uniqueness: true
   validates :password, presence: true, length { in: 6..20 }
 ```
 7. add JWT service for token creation
-```
+``` ruby
 class JwtService
 
   def self.encode(payload, jwt=JWT)
@@ -152,5 +153,13 @@ class JwtService
     nil
   end
 
+end
+```
+8. Add password_digest to users
+``` ruby 
+class AddPasswordDigestToUsers < ActiveRecord::Migration[5.1]
+  def change
+    add_column :users, :password_digest, :string
+  end
 end
 ```
