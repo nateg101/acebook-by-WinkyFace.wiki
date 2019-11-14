@@ -1,4 +1,3 @@
-# Remove Devise
 1. Remove gems from Gemfile
 ``` ruby
 gem 'devise'
