@@ -1,5 +1,5 @@
-1. generate AuthsController - `rails g controller auths` 
-2. add `bcrypt`  and `jwt` gems to Gemfile  
+## 1. generate AuthsController - `rails g controller auths` 
+## 2. add `bcrypt`  and `jwt` gems to Gemfile  
 BCyrpt allows rails `has_encrypted_password` helper to be used for user authentication
 JWT (Javascript Web Token) is a gem that creates and decrypts tokens to be sent back and forth from the client for authentication
 ``` ruby
@@ -7,7 +7,7 @@ gem 'bcrypt', '~> 3.1.7'
 gem 'jwt'
 ```
   
-3. Add BaseCommand class  
+## 3. Add BaseCommand class  
 This acts as a base inheritance class for the Authenticate and Decode commands. On `call`, the command instance is instantiated with the given args, the `payload` method is called (carrying out the authentication / decode) and the result is set to the `@result` instance variable. `call` returns the instance, allowing `.result` to be called to obtain the results.
 ``` ruby
 class BaseCommand
@@ -44,7 +44,7 @@ class BaseCommand
 end
 ```
    
-4. add AuthenticateUser command  
+## 4. add AuthenticateUser command  
 This command is used to authenticate the user, after checking the password is correct using Rails' `user.authenticate` method it stores the resultant token in it's `@result`, which is then passed back to the client as a JSON response. Tokens contain a `user_id` an expiration date to be used when the token is decrypted.
 ``` ruby
 class AuthenticateUserCommand < BaseCommand
@@ -84,7 +84,7 @@ class AuthenticateUserCommand < BaseCommand
 end
 ```
   
-5. Add DecodeAuthenticationCommand  
+## 5. Add DecodeAuthenticationCommand  
 This command receives a token and decrypts it, returning the user object with the token `user_id` if the token has not expired.
 ``` ruby
 class DecodeAuthenticationCommand < BaseCommand
@@ -136,7 +136,7 @@ class DecodeAuthenticationCommand < BaseCommand
 end 
 ```
   
-6. add Rails helpers to User model for password and validations  
+## 6. add Rails helpers to User model for password and validations  
 ``` ruby
 class User < ApplicationRecord
   has_secure_password
@@ -145,7 +145,7 @@ class User < ApplicationRecord
   validates :password, presence: true, length { in: 6..20 }
 ```
   
-7. add JWT service for token creation  
+## 7. add JWT service for token creation  
 This service acts as the intermediary between our commands and the JWT gem. We're passing in `jwt=JWT` for dependency injection during testing. The payload in `encode` represents the `{user_id, exp}` hash passed in by the Authenticate command.  
 The token in `decode` is sent by the client in the HTTP headers with any API request to be authenticated. The decrypted contents (`{user_id, exp}`) are returned to the Decode command if successful.
 ``` ruby
@@ -168,7 +168,7 @@ class JwtService
 end
 ```
   
-8. Add password_digest to users  
+## 8. Add password_digest to users  
 This adds the column that Rails will store the encrypted password in the database in.
 ``` ruby 
 class AddPasswordDigestToUsers < ActiveRecord::Migration[5.1]
