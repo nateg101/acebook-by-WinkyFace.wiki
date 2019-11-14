@@ -18,5 +18,7 @@ Here's the `:index` method on the Posts controller:
   end
 ```
 Rails generally expects to render an HTML.erb file with the same name as the route when a controller method is called, this can be bypassed by forcing it to render JSON instead - as we did here.  
+  
 We tell Rails to render all our posts (fetched at the start of the method) and include a bunch of info about them - associated user account, list of likes (gross, but we didn't have time to just include a count of likes), as well as all the comments and their associated info.  
-Each `:symbol` reprensents a method called on each `post` in the `posts` variable. e.g. `post.user`, `post.coments`, `post.get_likes`. The same goes for all the comments and their associated objects.
+  
+Each `:symbol` reprensents a method called on each `post` in the `posts` variable. e.g. `post.user`, `post.comments`, `post.get_likes`. The same goes for all the comments and their associated objects.
